@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: real-estate-app
+    ports:
+      - "3006:3006"
+    environment:
+      - NODE_ENV=production
+      - MAPBOX_ACCESS_TOKEN=${MAPBOX_ACCESS_TOKEN:-pk.test.mock-token-for-testing-purposes}
+      - REACT_APP_MAPBOX_TOKEN=${MAPBOX_ACCESS_TOKEN:-pk.test.mock-token-for-testing-purposes}
+      - MAPBOX_STYLE=mapbox://styles/mapbox/streets-v11
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3006"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - real-estate-network
+    profiles:
+      - ""
+
+  puppeteer-integration-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    container_name: real-estate-tests
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      - APP_URL=http://app:3006
+      - PUPPETEER_HEADLESS=true
+      - NODE_ENV=test
+      - MAPBOX_ACCESS_TOKEN=${MAPBOX_ACCESS_TOKEN:-pk.test.mock-token-for-testing-purposes}
+    volumes:
+      - ./test-results:/app/test-results
+    networks:
+      - real-estate-network
+    profiles:
+      - ""
+    command: npm run test:integration
+
+networks:
+  real-estate-network:
+    driver: bridge

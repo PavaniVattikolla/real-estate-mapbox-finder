@@ -1,0 +1,154 @@
+/* SavedSearchesPage Styles */
+
+.saved-searches-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.saved-searches-page h1 {
+  font-size: 32px;
+  color: #333;
+  margin: 20px 0 30px 0;
+}
+
+.no-searches {
+  background: white;
+  padding: 60px 30px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.no-searches p {
+  color: #666;
+  font-size: 16px;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.no-searches p:first-of-type {
+  margin-top: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.btn-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #0066cc;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-link:hover {
+  background: #0052a3;
+}
+
+.searches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.search-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.search-info h3 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.search-filters {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.search-date {
+  margin: 12px 0 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #999;
+}
+
+.search-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-load,
+.btn-delete {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-load {
+  background: #0066cc;
+  color: white;
+}
+
+.btn-load:hover {
+  background: #0052a3;
+}
+
+.btn-delete {
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.btn-delete:hover {
+  background: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+}
+
+@media (max-width: 768px) {
+  .saved-searches-page {
+    padding: 20px 15px;
+  }
+
+  .saved-searches-page h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .searches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-actions {
+    flex-direction: row;
+  }
+}
